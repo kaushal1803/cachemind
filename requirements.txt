@@ -1,0 +1,39 @@
+# CacheMind notebooks in code_files/ (dataset construction, RAG with Sieve and Ranger, evaluation).
+# Versions are those of the environment used for the paper (Python 3.8).
+# The complete conda export of that environment is code_files/RAG.yaml.
+# The notebooks in analysis/ need Python >= 3.9 and requirements-analysis.txt instead.
+
+# Core
+numpy==1.24.3
+pandas==2.0.3
+torch==2.4.1
+transformers==4.44.1
+accelerate==1.0.1
+sentence-transformers==3.2.1
+huggingface_hub==0.24.6
+
+# LLM orchestration and providers
+langchain==0.2.17
+langchain-community==0.2.19
+openai==1.84.0
+requests==2.32.3
+
+# LlamaIndex baseline (RAG_application_OpenAI.ipynb)
+llama-index==0.11.23
+llama-index-llms-openai==0.2.16
+llama-index-embeddings-openai==0.2.5
+
+# Benchmark I/O and answer scoring
+python-docx==1.1.2
+bert-score==0.3.13
+nltk==3.9.1
+moverscore==1.0.3
+pyemd==1.0.0
+tqdm==4.66.5
+matplotlib==3.7.5
+
+# Jupyter kernel
+ipykernel==6.29.5
+
+# Only for the local fine-tuned model in RAG_application.ipynb (not pinned in the paper environment):
+# peft

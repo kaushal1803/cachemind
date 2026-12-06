@@ -1,0 +1,6 @@
+# Notebooks in analysis/ (LLM-as-judge and lexical scoring of model answers).
+# These use the Evidently 0.7 API and were run on Python 3.9; install into a separate environment.
+evidently[llm]==0.7.8
+pandas
+matplotlib
+ipykernel
