@@ -1,0 +1,371 @@
+Type,input,output
+Cache Hit/Miss,"For policy LRU on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x401dc9 and address 0x47ea85d37f:
+Cache result: Cache Miss
+Evicted address: 0x19e02d19b7f (needed again in 2304 accesses), Inserted address needed again in 3132 accesses.
+
+Answer the following question: Does the memory access with PC 0x401dc9 and address 0x47ea85d37f result in a cache hit or cache miss for the lbm workload and LRU replacement policy? The correct answer is,",Cache Miss
+Cache Hit/Miss,"For policy MLP on workload astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms at PC 0x405832 and address 0x2ad51d2d9d:
+Cache result: Cache Miss
+Evicted address: 0x2884c87d9d (needed again in 1626 accesses), Inserted address needed again in 4998 accesses.
+
+Answer the following question: When the MLP replacement policy accesses address PC 0x405832 and address 0x2ad51d2d9d on the astar workload, does the cache hit or miss? The correct answer is, ",Cache Miss
+Cache Hit/Miss,"For policy LRU on workload mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs MCF Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic. at PC 0x4037c1 and address 0xa3a0df544d:
+Cache result: Cache Hit
+
+Answer the following question: What happens when there is a memory access with PC 0x4037c1 and address 0xa3a0df544d for the mcf workload and lru replacement policy? Does this result in a cache hit or cache miss The correct answer is,",Cache Hit
+Miss Rate,"For policy MLP on workload mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs MCF Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic. at PC 0x4037ba:
+- Miss Rate: 57.16%
+- Avg Accessed Reuse Distance: 1799.69
+- Avg Evicted Reuse Distance: 4037.25
+- Incorrect Evictions: 21.01%
+
+Answer the following question: What is the miss rate for PC 0x4037ba on the mcf workload with MLP replacement policy? The correct answer is, ",The miss rate for PC 0x4037ba with MLP replacement policy is 57.16%
+Miss Rate,"For Belady on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs MCF Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic.:
+
+Cache Performance Summary: 337440 total accesses, 175862 total misses, 52.12% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 175825 total evictions, 
+28188 (16.03%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.78.
+
+Answer the following question: What is the miss rate for the mcf workload with Belady replacement policy? The correct answer is, ",The miss rate for mcf workload with Belady replacement policy is 52.12%
+Miss Rate,"You are an expert in computer architecture and your job is to answer questions given data from cache traces. Base your response on the following data and your knowledge of computer architecture.
+
+Workloads involved:
+- astar is derived from a portable 2D path-finding library that is used in game's AI. 
+
+Policies involved:
+- LRU: evict the least recently used cache line
+- MLP: learned policy using a simple multi-layer perceptron to approximate belady's optimal policy
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+For MLP on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+Cache Performance Summary: 140704 total accesses, 95233 total misses, 67.68% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 95188 total evictions, 
+57980 (60.91%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.29.
+
+Answer the following question: How does the MLP replacement policy perform in terms of miss rate and cache hit rate on the astar workload? The correct answer is,","The miss rate of MLP policy on astar is 67.68%, therefore the hit rate of MLP policy would be 100-67.68=32.32%"
+Policy Comparison,"You are an expert in computer architecture and your job is to answer questions given data from cache traces. Base your response on the following data and your knowledge of computer architecture.
+
+Workloads involved:
+- astar is derived from a portable 2D path-finding library that is used in game's AI.
+
+Policies involved:
+- PARROT: learned policy using attention to approximate belady's optimal policy
+- LRU: evict the least recently used cache line
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+For Belady on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+Cache Performance Summary: 140704 total accesses, 85584 total misses, 60.83% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 85526 total evictions, 
+52088 (60.90%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.40.
+
+For LRU on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+Cache Performance Summary: 140704 total accesses, 133542 total misses, 94.91% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 133478 total evictions, 
+87085 (65.24%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.18.
+
+Answer the following question: Which replacement policy performs better on the astar workload - Belady or LRU? The correct answer is,
+","The cache miss rate for Belady policy is 60.83% and for LRU policy is 94.91%. Therefore, the policy with lower miss rate, i.e, Belady performs better than LRU"
+Policy Comparison,"You are an expert in computer architecture and your job is to answer questions given data from cache traces. Base your response on the following data and your knowledge of computer architecture.
+
+Workloads involved:
+- mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. 
+
+Policies involved:
+- PARROT: learned policy using attention to approximate belady's optimal policy
+- LRU: evict the least recently used cache line
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+For LRU on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs MCF Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic.:
+
+Cache Performance Summary: 337440 total accesses, 245495 total misses, 72.75% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 245449 total evictions, 
+83740 (34.12%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.43.
+
+For PARROT on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs MCF Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic.:
+
+Cache Performance Summary: 337440 total accesses, 198461 total misses, 58.81% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 198417 total evictions, 
+88247 (44.48%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is 0.70.
+
+Answer the following question: What is the ranking of these replacement policies - (LRU, Parrot) based on the cache miss rate from highest to lowest on the mcf workload? The correct answer is,
+",Cache miss rate for LRU > Parrot
+Policy Comparison,"You are an expert in computer architecture and your job is to answer questions given data from cache traces. Base your response on the following data and your knowledge of computer architecture.
+
+Workloads involved:
+- astar is derived from a portable 2D path-finding library that is used in game's AI. 
+
+Policies involved:
+- LRU: evict the least recently used cache line
+- MLP: learned policy using a simple multi-layer perceptron to approximate belady's optimal policy
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+Assembly code snippet for PC 0x409270 (representative instructions):
+409272: 89 c3 mov %eax,%ebx
+409274: 48 8b 45 88 mov -0x78(%rbp),%rax
+
+Source Function: _ZN7way2obj11createwayarERP6pointtRi
+
+For policy Belady on workload astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms at PC 0x409270:
+- Miss Rate: 95.98%
+- Avg Accessed Reuse Distance: 8527.28
+- Avg Evicted Reuse Distance: 7726.13
+- Incorrect Evictions: 53.03%
+
+For policy MLP on workload astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms at PC 0x409270:
+- Miss Rate: 98.26%
+- Avg Accessed Reuse Distance: 7537.00
+- Avg Evicted Reuse Distance: 5997.82
+- Incorrect Evictions: 61.06%
+
+Answer the following question: Which replacement policy (MLP, Belady) has a lower miss rate for PC 0x409270, on the astar workload? The correct answer is,
+",Belady has lower miss rate than MLP
+Count,"For policy MLP on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x401e47:
+- Miss Rate: 98.94%
+- Avg Accessed Reuse Distance: nan
+- Avg Evicted Reuse Distance: 2243.27
+- Incorrect Evictions: 0.00%
+- Count: 1234
+
+Answer the following question: How many times does PC⁠ 0x401e47 occur in the lbm workload under the MLP policy? The correct answer is, ",The PC 0x401e47 occurs 1234 times in the lbm workload under the MLP policy
+Count,"For policy Parrot on workload astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms at PC 0x405828 and address 0x35520d06f6:
+Cache result: Cache Hit
+Count: 321
+
+Answer the following question: How many times does the memory access with PC 0x405828 and address 0x35520d06f6 result in a cache hit on the astar workload using the Parrot replacement policy? The correct answer is,",The memory access with PC 0x405828 and address 0x35520d06f6 results in 321 cache hits on the astar workload using the Parrot replacement policy
+Count,"For policy Belady on workload mcf is a C-based benchmark derived from LBM, a program for single-depot vehicle scheduling in public transportation. It uses integer arithmetic to solve large-scale minimum-cost flow problems with a network simplex algorithm. The goal is to minimize fleet size and operational costs by scheduling timetabled trips efficiently. The benchmark employs LBM Version 1.2, integrating it with column generation to accelerate the solution process, relying heavily on pointer and integer arithmetic. at PC 0x4037ba and address 0xa3a0df8d44:
+Cache result: Cache Hit
+Cache Hits: 1234
+Cache Misses: 4321
+
+Answer the following question: In the lbm workload, does PC=0x4037ba access the same address=0xa3a0df8d44 multiple times? How many hits vs. misses? The correct answer is, 
+",1234 cache hits and 4321 cache misses
+ Arithmetic,"For policy Belady on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x401fcb:
+- Avg Accessed Reuse Distance: 3145.29
+- Avg Evicted Reuse Distance: 3066.65
+
+For policy LRU on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x401fcb:
+- Avg Accessed Reuse Distance: 3145.29
+- Avg Evicted Reuse Distance: 2192.04
+
+For policy PARROT on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x401fcb:
+- Avg Accessed Reuse Distance: 3149.05
+- Avg Evicted Reuse Distance: 2176.86
+
+
+Answer the following question: At PC 0x401fcb in the lbm workload, which policy has the lowest average reuse distance of inserted addresses, indicating suboptimal eviction choices? The correct answer is, ","The average eviction reuse distance for PC 0x401fcb for LRU policy = 2192.04, Parrot = 2176.86 and Belady = 3066.65. Parrot has the lowest reuse distance"
+ Arithmetic,"For policy LRU on workload lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access. at PC 0x40170a:
+- Miss Rate: 98.99%
+- Avg Accessed Reuse Distance: 3162.10
+- Avg Evicted Reuse Distance: 2144.96
+- Incorrect Evictions: 19.04%
+
+Answer the following question: What is the average evicted reuse of PC 0x40170a for the lbm workload with LRU replacement policy? The correct answer is, ",2144.96
+ Arithmetic,"For Belady on lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access.at PC 0x40170a:
+- Miss Rate: 98.99%
+- Avg Accessed Reuse Distance: 3162.10
+- Avg Evicted Reuse Distance: 2154.16
+- Incorrect Evictions: 19.04%
+
+Answer the following question: Under lbm + Belady, what is the average evicted reuse of PC 0x40170a? The correct answer is, ",2154.16
+Trick Questions,"You are an expert in computer architecture and your job is to answer questions given data from cache traces. Base your response on the following data and your knowledge of computer architecture.
+
+Workloads involved:
+- lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access.
+
+Policies involved:
+- PARROT: learned policy using attention to approximate belady's optimal policy
+- LRU: evict the least recently used cache line
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+Answer the following question: Does the memory access with PC 0x4037aa and address 0x1b73be82e3d result in a cache hit or cache miss for the lbm workload and parrot replacement policy? The correct answer is,",Could not find matching data
+Trick Questions,"For LRU on mcf workload implements to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access.:
+
+Cache Performance Summary: 95424 total accesses, 94400 total misses, 98.6% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 94336 total evictions, 
+44423 (47.09%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is nan.
+
+
+For PARROT on mcf workload implements to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access.:
+
+Cache Performance Summary: 95424 total accesses, 94400 total misses, 98.93% miss rate,
+100.00% capacity misses, 0.00% conflict misses, 94336 total evictions, 
+44475 (47.15%) wrong evictions where evicted line has lower reuse distance. 
+The correlation between accessed address recency and cache misses is nan.
+
+
+Answer the following question: Why does the Parrot replacement policy perform better than LRU on the lbm workload when comparing the cache miss rate? The correct answer is,
+","The question is wrong, data suggests that LRU performs better than Parrot"
+Trick Questions,"Workloads involved:
+- lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D. It is the computationally most important part of a larger code which is used in the field of material science to simulate the behavior of fluids with free surfaces, in particluar the formation and movement of gas bubbles in metal foams. For benchmarking purposes and easy optimization for different architectures, the code makes extensive use of macros which hide the details of the data access.
+
+Policies involved:
+- PARROT: learned policy using attention to approximate belady's optimal policy
+- LRU: evict the least recently used cache line
+- Belady: optimal replacement policy. Evict the cache line with highest reuse distance
+
+Answer the following question: Does the memory access with PC 0x4037ga and address 0x1b73be82e3d result in a cache hit or cache miss for the lbm workload and parrot replacement policy? The correct answer is,",Could not find a matching response
+Microarhcitecture Concepts,"Given a memory address 0x12345678 and block offset = 4 bits, index bits = 8 bits. What are the values of block offset, index and tag?","block offset bits = 4, therefore the lowest/last 4 bits are block offset, i.e, block offset = 8. Number of index bits = 8, therefore, the next lowest 8 bits (starting from right) would be the index, i.e, index value = 0x67 = 103 and the tag is the remaining address = 0x12345"
+Microarhcitecture Concepts,Cache accesses to memory address 0x1234 results in 80 cache hits and 20 cache misses. What is the cache hit rate?,Cache hit rate = Number of cache hits/total number of cache accesses= 80/100 = 80%
+Microarhcitecture Concepts,What is cache associativity?,Cache associativity is how many different cache lines each data block can be mapped to.
+Code Generation,"Can you write the code to find out if a cache access with PC 0x4090c3 and address 0x123456789 in astar for LRU result in a cache hit/miss. The database is a nested dataframe for the eviction data of the astar workload and LRU policy. Each dataframe has the following relevant columns - “program_counter” (PC, hex format), “memory_address” (hex format) and “is_miss” (0=miss, 1=hit).","This is an example code for checking cache hit/miss:# Filter the loaded_data DataFrame for the specific PC and address under the astar workload and LRU policy
+df = loaded_data['astar_evictions_lru']['data_frame']
+target_pc='0x4090c3'
+target_addr='0x123456789'
+
+# 'is_miss' is the column indicating cache hit(0)/miss(1)
+misses = ((df['program_counter'] == target_pc) & (df['memory_address'] == target_addr) & (df['is_miss'] == 1)).shape[0]
+
+hits = ((df['program_counter'] == target_pc) &(df['memory_address'] == target_addr) & (df['is_miss'] == 0)).shape[0]
+#Decision
+if(misses>hits): decision='miss'
+else: decision='hit'
+# Print if hit/miss
+print(f""Cache decision:""+decision)"
+Code Generation,"Can you write the code to find out if a cache access at row 420 in lbm for Belady is a cache hit/miss? The database is a nested dataframe for the eviction data of the astar workload and LRU policy. Each dataframe has the following relevant columns - “program_counter” (PC, hex format), “memory_address” (hex format) and “is_miss” (0=miss, 1=hit).","""# Define the loaded_data DataFrame under the lbm workload and Belady policy""
+df = loaded_data['lbm_evictions_belady']['data_frame']
+
+result = df.iloc[420]['evict']
+
+# Print if hit/miss
+print(f""Cache decision: {result}"")"
+Code Generation,Can you write the code to write the metadata of mcf for LRU.  The database is a nested dataframe for the eviction data of the mcf workload and LRU policy. ,print(loaded_data['mcf_evictions_lru']['metadata'])
+Replacement Policy,Why does Belady have highest evicted reuse distance?,"Belady’s optimal policy calculates the reuse distance for all the cache lines in the accessed cache set and evicts the one with the highest reuse distance. Therefore, Belady's plicy has the highest evicted reuse distance for all cache lines in the dataset."
+Replacement Policy,"For PARROT on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 92843 total misses, 65.98% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 92802 total evictions, 
+    57057 (61.48%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.34.
+    
+
+For LRU on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 133542 total misses, 94.91% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 133478 total evictions, 
+    87085 (65.24%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.18.
+    
+
+For MLP on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 95233 total misses, 67.68% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 95188 total evictions, 
+    57980 (60.91%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.29.
+    
+
+Answer the following question: Why does LRU perform poorly for the astar workload? The correct answer is, ","LRU or Least Recently Used replacement policy is a heuristic-based policy. It fails to capture the complex cache access patterns in its simple design. MLP and Parrot are learning based policies that do a better job in capturing these behaviours. Therefore, LRU performs poorly on astar."
+Replacement Policy,What are the pros and cons of LRU and Belady replacement policies?,"LRU or Least Recently Used replacement policy:
+Pro - Pracitcality, this simpler design can be implemented on hardware.
+Con - fails to capture complex access patterns
+
+Belady's Optimal Policy:
+Pro - Gives the theoritical limit on cache hit rate. It is an oracle policy that requires future knowledge and gies the best possible theoretical result. 
+Con - Due to the need to know future, this policy is not at all practical.
+
+The two policies are practically better v/s theoritically better."
+Workload Analysis,"For Belady on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 85584 total misses, 60.83% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 85526 total evictions, 
+    52088 (60.90%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.40.
+    
+
+For Belady on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation:
+
+    Cache Performance Summary: 337440 total accesses, 175862 total misses, 52.12% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 175825 total evictions, 
+    28188 (16.03%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.78.
+
+For Belady on lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D:
+
+    Cache Performance Summary: 95424 total accesses, 70216 total misses, 73.58% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 70168 total evictions, 
+    18743 (26.71%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.03.
+
+
+Answer the following question: Of all the workloads given, which workload is the most memory intensive?","The mcf workload has the most total number of cache accesses out of the 3 workloads, astar, lbm, and mcf - 337400 accesses"
+Workload Analysis,"For Belady on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 85584 total misses, 60.83% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 85526 total evictions, 
+    52088 (60.90%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.40.
+    
+
+For Belady on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation:
+
+    Cache Performance Summary: 337440 total accesses, 175862 total misses, 52.12% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 175825 total evictions, 
+    28188 (16.03%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.78.
+
+For Belady on lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D:
+
+    Cache Performance Summary: 95424 total accesses, 70216 total misses, 73.58% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 70168 total evictions, 
+    18743 (26.71%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.03.
+
+
+Answer the following question: Of all the workloads given, which workload is the most difficult to improve?",Belady's optimal policy performs the worst on the lbm workload with a miss rate of 73.58% which means it has the highest complexiyt to be captured and hence it i the most difficult workload to improve.
+Workload Analysis,"For Belady on astar is derived from a portable 2D path-finding library that is used in game's AI. This library implements three different path-finding algorithms:
+
+    Cache Performance Summary: 140704 total accesses, 85584 total misses, 60.83% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 85526 total evictions, 
+    52088 (60.90%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.40.
+    
+
+For Belady on mcf is a C-based benchmark derived from MCF, a program for single-depot vehicle scheduling in public transportation:
+
+    Cache Performance Summary: 337440 total accesses, 175862 total misses, 52.12% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 175825 total evictions, 
+    28188 (16.03%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.78.
+
+For Belady on lbm workload implements the so-called Lattice Boltzmann Method (LBM) to simulate incompressible fluids in 3D:
+
+    Cache Performance Summary: 95424 total accesses, 70216 total misses, 73.58% miss rate,
+    100.00% capacity misses, 0.00% conflict misses, 70168 total evictions, 
+    18743 (26.71%) wrong evictions where evicted line has lower reuse distance. 
+    The correlation between accessed address recency and cache misses is 0.03.
+
+
+Answer the following question: Of all the workloads given, which workload would show significantly good performance for LRU policy?","Looking at the given data, the mcf policy shows the highest corelation between accessed address recency and cache misses which is 0.78. LRU is also based on recency which means that LRU should perform better, or rather, least worse on the mcf workload. "
+Semantic Analysis,"Assembly code snippet for PC 0x401dc8 (representative instructions):
+401dc1: f2 0f 11 00 movsd %xmm0,(%rax)
+401dc5: 8b 45 fc mov -0x4(%rbp),%eax
+401dc8: 83 c0 10 add $0x10,%eax
+401dcb: 48 98 cltq 
+401dcd: 48 8d 14 c5 00 00 00 lea 0x0(,%rax,8),%rdx
+
+
+Answer the following question: The miss rate for PC 0x401dc8 on the lbm workload with the LRU replacement policy is 98.79%. Look at the assembly code to analyze what could be the reason for the same. The correct answer is,",The assembly code points to an add operation that could be accessed rarely in the code causing longer access reuse distance
+Semantic Analysis,"Assembly code snippet for PC 0x4037ba (representative instructions):
+4037b3: 48 8d 8d 00 ff ff ff lea -0x100(%rbp),%rcx
+4037ba: 48 8d 95 08 ff ff ff lea -0xf8(%rbp),%rdx
+
+Answer the following question: In the mcf workload, for any replacement policy, PC=0x4037b3 accesses the same address=0xa3a0df8d44 multiple times (more than 100) and results in a high cache hit rate (around 80-90%). Look at the assembly code to analyze what could be the reason for the same. The correct answer is,",Could be due to the frequent access to load effective address
+Semantic Analysis,"Assembly code snippet for PC 0x405834 (representative instructions):
+405830: 55 push %rbp
+405831: 48 89 e5 mov %rsp,%rbp
+405834: 48 89 7d f8 mov %rdi,-0x8(%rbp)
+405838: 89 75 f4 mov %esi,-0xc(%rbp)
+40583b: 89 55 f0 mov %edx,-0x10(%rbp)
+40583e: 48 8b 45 f8 mov -0x8(%rbp),%rax
+
+Answer the following question: What is the instruction at PC 0x405834? The correct answer is,",mov

@@ -1,12 +1,9 @@
-# =============================
-# Ignore ALL datasets & results
-# =============================
-data/
+# Generated outputs
 results/
 logs/
 outputs/
 
-# Large files
+# Large or generated data formats (the curated files in data/ are re-included below)
 *.csv
 *.json
 *.jsonl
@@ -29,9 +26,12 @@ outputs/
 __pycache__/
 *.pyc
 *.pyo
+.ipynb_checkpoints/
 
-# Virtual environments
+# Virtual environments and secrets
 venv/
+.venv/
+.env
 .env/
 
 # IDE
@@ -41,3 +41,19 @@ venv/
 # OS
 .DS_Store
 
+# =============================
+# data/: commit only the small, curated files described in data/README.md.
+# The multi-GB inputs (processed_data.pkl and the training-set dumps) are
+# distributed separately.
+# =============================
+data/*
+!data/README.md
+!data/*.csv
+!data/*.docx
+!data/limited_100_examples.jsonl
+!data/limited_1000_examples.jsonl
+!data/openai_finetune_data_v2.jsonl
+
+# gem5 prefetching experiments (not part of this release)
+data/exp2.csv
+data/prefetch_with_inst.csv
