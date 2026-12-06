@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use CacheMind or CacheMindBench, please cite the ASPLOS 2026 paper below."
+type: software
+title: "CacheMind"
+abstract: "Natural-language, trace-grounded reasoning about cache replacement with retrieval-augmented LLMs, and the CacheMindBench benchmark."
+license: MIT
+repository-code: "https://github.com/kaushal1803/cachemind"
+authors:
+  - family-names: Mhapsekar
+    given-names: Kaushal
+    affiliation: North Carolina State University
+  - family-names: Ghanbari
+    given-names: Azam
+    affiliation: North Carolina State University
+  - family-names: Aslrousta
+    given-names: Bita
+    affiliation: North Carolina State University
+  - family-names: Mirbagher-Ajorpaz
+    given-names: Samira
+    affiliation: North Carolina State University
+keywords:
+  - cache replacement
+  - computer architecture
+  - large language models
+  - retrieval-augmented generation
+preferred-citation:
+  type: conference-paper
+  title: "CacheMind: From Miss Rates to Why — Natural-Language, Trace-Grounded Reasoning for Cache Replacement"
+  authors:
+    - family-names: Mhapsekar
+      given-names: Kaushal
+    - family-names: Ghanbari
+      given-names: Azam
+    - family-names: Aslrousta
+      given-names: Bita
+    - family-names: Mirbagher-Ajorpaz
+      given-names: Samira
+  collection-title: "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2"
+  conference:
+    name: "ASPLOS '26"
+  publisher:
+    name: "Association for Computing Machinery"
+  year: 2026
+  start: 307
+  end: 322
+  doi: "10.1145/3779212.3790136"
