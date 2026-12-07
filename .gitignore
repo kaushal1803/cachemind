@@ -57,3 +57,6 @@ data/*
 # gem5 prefetching experiments (not part of this release)
 data/exp2.csv
 data/prefetch_with_inst.csv
+
+# Replay explorer data (built by demo/build_explorer.py)
+!docs/data.json

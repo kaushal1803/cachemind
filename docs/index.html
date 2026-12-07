@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CacheMind recorded runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research results browser for people who read the paper
+   IDEA CacheMindBench drawn as a set-associative cache: each question category is a set, each question a line
+   PICTURE the cache navigator, one strip of line cells per set, shaded by how many recorded runs answered it
+   COLOUR steel panel #d5dbe0, black ink, white, alarm red #e8251a for the selected line; night #16191c
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: question readout 40% left, set strips right, answers band full width below; phone: title, readout, strips, answers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0c0e,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--line:light-dark(#b7c0c7,#39414a);--muted:light-dark(#4a535b,#a9b3bb);--red:#e8251a;--card:light-dark(#ffffff,#1c2024);--cell:light-dark(#0b0c0e,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,44px);text-wrap:balance}
+h2{font-size:24px}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:20px}
+.lede{max-width:70ch;margin:12px 0 0;color:var(--muted)}
+.top{background:var(--panel)}
+.first{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,3vw,40px);align-items:start}
+.readout{background:var(--card);border:1px solid var(--line);padding:24px;display:grid;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
+.qtext{font-size:20px;line-height:1.4;font-weight:500;margin:0}
+.expect{border-top:1px solid var(--line);padding-top:14px}
+.label{font-size:13px;color:var(--muted);margin:0 0 4px}
+.expect p{margin:0;font-weight:600;white-space:pre-wrap}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:4px}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.cache{display:grid;gap:14px}
+.search{display:flex;gap:8px;align-items:center}
+.search input{flex:1;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px}
+.tier{font-size:13px;color:var(--muted);margin:8px 0 0}
+.set{display:grid;grid-template-columns:12.5em minmax(0,1fr);gap:12px;align-items:center}
+.set b{font-weight:500;font-size:14px;line-height:1.25}
+.set b span{color:var(--muted);font-weight:400}
+.lines{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:22px;height:22px;border:1px solid var(--line);border-radius:2px;padding:0;background:color-mix(in srgb,var(--cell) calc(var(--f)*100%),transparent)}
+.cell:hover{border-color:var(--ink)}
+.cell.dim{opacity:.18}
+.cell.on{background:var(--red);border-color:var(--red);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.caption{font-size:13px;color:var(--muted);margin:0}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.note{color:var(--muted);margin:0 0 20px;max-width:80ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.card h3{margin:0;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.card h3 small{font-weight:400;color:var(--muted);white-space:nowrap;font-size:14px}
+.answer{padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18em;overflow:auto;flex:1}
+.err{color:var(--red);font-weight:600}
+.asked{margin:0 16px 12px;font-size:14px;color:var(--muted);border-left:3px solid var(--red);padding-left:10px}
+.card footer{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.card footer .btn{min-height:36px;font-size:14px}
+pre{margin:0 16px 16px;padding:12px;background:var(--panel);font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:28em;overflow:auto}
+.empty{color:var(--muted)}
+.status{padding:40px 0;color:var(--muted)}
+footer.band{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:900px){.first{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr);gap:6px}.readout{padding:16px}.qtext{font-size:18px}.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>CacheMind: every recorded answer to CacheMindBench</h1>
+  <p class="lede">The 100 benchmark questions from <a href="https://doi.org/10.1145/3779212.3790136">CacheMind (ASPLOS 2026)</a>, with the evidence each model was given and the answer it returned in the paper's runs. Answers are shown exactly as recorded, without grades. To ask your own questions, run the <a href="https://github.com/kaushal1803/cachemind/tree/main/demo">live demo</a>.</p>
+</div></header>
+<main>
+  <section class="band top" aria-label="Question"><div class="wrap first">
+    <div class="readout" id="readout"><p class="status" id="status">Loading recorded runs…</p></div>
+    <div class="cache">
+      <div class="search"><label for="q" class="label" style="margin:0">Find</label><input id="q" type="search" placeholder="Words in a question, e.g. mcf, PARROT, 0x4037ba" autocomplete="off"></div>
+      <div id="sets"></div>
+      <p class="caption">Each row is a question category, each square a question. Darker squares have more recorded runs; red is the one shown.</p>
+    </div>
+  </div></section>
+  <section class="band" aria-label="Recorded answers"><div class="wrap">
+    <h2>Recorded answers</h2>
+    <div class="groups" id="groups" role="group" aria-label="Experiment"></div>
+    <p class="note" id="note"></p>
+    <div class="cards" id="cards"></div>
+  </div></section>
+</main>
+<footer class="band"><div class="wrap">
+  Mhapsekar, Ghanbari, Aslrousta and Mirbagher-Ajorpaz, <em>CacheMind: From Miss Rates to Why</em>, ASPLOS 2026. Source, data and the live demo: <a href="https://github.com/kaushal1803/cachemind">github.com/kaushal1803/cachemind</a>. MIT license.
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D = null, cur = 0, group = null;
+const open = new Set();
+
+async function load() {
+  const res = await fetch("data.json");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const reader = res.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    $("status").textContent = `Loading recorded runs… ${(got / 1e6).toFixed(1)} MB`;
+  }
+  const buf = new Uint8Array(got); let o = 0;
+  for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+function runsOf(q, gid) {
+  const g = D.groups.find(x => x.id === gid);
+  return g ? g.runs.filter(r => q.runs[r.id]) : [];
+}
+
+function drawSets() {
+  const max = Math.max(...D.questions.map(q => Object.keys(q.runs).length));
+  $("sets").innerHTML = D.tiers.map(t => `<p class="tier">${esc(t.name)}</p>` + t.categories.map(cat => {
+    const qs = D.questions.map((q, i) => [q, i]).filter(([q]) => q.category === cat);
+    return `<div class="set"><b>${esc(cat)} <span>${qs.length}</span></b><div class="lines">${qs.map(([q, i]) => {
+      const n = Object.keys(q.runs).length;
+      return `<button class="cell" id="c${i}" data-i="${i}" style="--f:${(0.12 + 0.88 * n / max).toFixed(2)}" title="Q${q.id} · ${n} runs: ${esc(q.text)}" aria-label="Question ${q.id}, ${n} recorded runs"></button>`;
+    }).join("")}</div></div>`;
+  }).join("")).join("");
+}
+
+function drawReadout() {
+  const q = D.questions[cur], tier = D.tiers.find(t => t.categories.includes(q.category)).name;
+  const n = Object.keys(q.runs).length;
+  $("readout").innerHTML = `
+    <div class="meta"><span>Question ${q.id} of ${D.questions.length}</span><span>${esc(tier)} · ${esc(q.category)}</span><span>${n} recorded run${n === 1 ? "" : "s"}</span></div>
+    <p class="qtext">${esc(q.text)}</p>
+    <div class="expect"><p class="label">Expected answer</p><p>${esc(q.expected)}</p></div>
+    <div class="nav"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>`;
+  $("prev").onclick = () => go(cur - 1);
+  $("next").onclick = () => go(cur + 1);
+  document.querySelectorAll(".cell.on").forEach(c => c.classList.remove("on"));
+  $("c" + cur)?.classList.add("on");
+}
+
+function drawAnswers() {
+  const q = D.questions[cur];
+  const avail = D.groups.filter(g => runsOf(q, g.id).length);
+  if (!avail.find(g => g.id === group)) group = avail[0]?.id ?? null;
+  $("groups").innerHTML = D.groups.map(g => {
+    const k = runsOf(q, g.id).length;
+    return `<button class="btn" data-g="${g.id}" aria-pressed="${g.id === group}" ${k ? "" : "disabled"}>${esc(g.label)} <span aria-hidden="true">· ${k}</span></button>`;
+  }).join("");
+  const g = D.groups.find(x => x.id === group);
+  $("note").textContent = g ? g.note : "";
+  if (!g) { $("cards").innerHTML = `<p class="empty">No recorded runs for this question.</p>`; return; }
+  $("cards").innerHTML = runsOf(q, g.id).map(r => {
+    const [ans, p, bert, asked] = q.runs[r.id], key = `${cur}|${r.id}`;
+    const isErr = /^\[ERROR\]|^Code execution failed/.test(ans);
+    return `<article class="card">
+      <h3><span>${esc(r.model)}</span>${bert != null ? `<small>BERTScore ${bert.toFixed(3)}</small>` : ""}</h3>
+      ${asked ? `<p class="asked">This run was asked: ${esc(asked)}</p>` : ""}
+      <div class="answer ${isErr ? "err" : ""}">${ans ? esc(ans) : `<span class="empty">Empty answer</span>`}</div>
+      <footer><button class="btn" data-ev="${esc(key)}" aria-expanded="${open.has(key)}">${open.has(key) ? "Hide" : "Show"} prompt and evidence</button>
+      ${open.has(key) ? `<button class="btn" data-copy="${p}">Copy prompt</button>` : ""}</footer>
+      ${open.has(key) ? `<pre>${esc(D.prompts[p])}</pre>` : ""}
+    </article>`;
+  }).join("");
+}
+
+function go(i, push = true) {
+  if (!D) return;
+  cur = (i + D.questions.length) % D.questions.length;
+  drawReadout(); drawAnswers();
+  if (push) history.replaceState(null, "", "#q" + D.questions[cur].id);
+}
+
+function fromHash() {
+  const m = /^#q(\d+)$/.exec(location.hash), i = m ? D.questions.findIndex(q => q.id === +m[1]) : -1;
+  return i >= 0 ? i : 0;
+}
+
+$("sets").addEventListener("click", e => { const c = e.target.closest(".cell"); if (c) go(+c.dataset.i); });
+$("groups").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b && !b.disabled) { group = b.dataset.g; drawAnswers(); } });
+$("cards").addEventListener("click", async e => {
+  const ev = e.target.closest("[data-ev]"), cp = e.target.closest("[data-copy]");
+  if (ev) { const k = ev.dataset.ev; open.has(k) ? open.delete(k) : open.add(k); drawAnswers(); }
+  if (cp) {
+    try { await navigator.clipboard.writeText(D.prompts[+cp.dataset.copy]); cp.textContent = "Copied"; }
+    catch { cp.textContent = "Copy failed"; }
+  }
+});
+$("q").addEventListener("input", () => {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  D?.questions.forEach((q, i) => { const t = q.text.toLowerCase(); $("c" + i)?.classList.toggle("dim", words.length > 0 && !words.every(w => t.includes(w))); });
+});
+$("q").addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !D) return;
+  const hit = [...document.querySelectorAll(".cell:not(.dim)")][0];
+  if (hit) go(+hit.dataset.i);
+});
+document.addEventListener("keydown", e => {
+  if (!D || e.target.matches("input") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight") go(cur + 1);
+  if (e.key === "ArrowLeft") go(cur - 1);
+});
+window.addEventListener("hashchange", () => D && go(fromHash(), false));
+
+load().then(d => {
+  D = d; drawSets(); go(fromHash(), false);
+}).catch(err => {
+  $("status").textContent = `Could not load data.json (${err.message}). If you opened this file directly, serve the folder instead: python -m http.server -d docs`;
+});
+}
+</script>
+</body>
+</html>
