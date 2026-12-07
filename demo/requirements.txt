@@ -1,0 +1,12 @@
+# Live demo (demo/app.py). Tested with Python 3.12 on Linux.
+# PyTorch is only used by the sentence embedder, so the CPU build is enough:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r demo/requirements.txt
+torch==2.15.0
+gradio==6.33.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+openai==3.65.0
+pyarrow==26.0.1
+# pandas 2: the paper's code and Ranger's prompt assume pandas 2 behaviour
+pandas==2.3.3
