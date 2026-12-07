@@ -13,6 +13,15 @@ the model's general knowledge.
 This repository contains the code, the CacheMindBench benchmark, and the model
 outputs used in the paper.
 
+## Try it
+
+- **[Recorded runs](https://kaushal1803.github.io/cachemind/)**: browse every
+  benchmark question with the evidence each model was given and the answer it
+  returned in the paper's runs. Nothing to install.
+- **[Live demo](demo/README.md)**: ask your own questions against the real
+  traces with Sieve or Ranger (`python demo/app.py`, an OpenAI API key, and the
+  466 MB trace database).
+
 ## Retrievers
 
 CacheMind uses one of two retrievers to pull evidence from the trace database.
@@ -48,6 +57,8 @@ and, in readable form, [`Categorized Benchmark Questions.pdf`](Categorized%20Ben
 | `code_files/Finetune_OpenAI.ipynb` | Fine-tuning `gpt-4o-mini` through the OpenAI API |
 | `analysis/` | Scoring of model answers: LLM-as-judge with Evidently, and lexical-overlap metrics |
 | `data/` | Benchmark, prompting examples, fine-tuning samples and model outputs. See [`data/README.md`](data/README.md) |
+| `demo/` | Live demo app (Gradio), the Parquet trace-database builder, and the explorer's data builder. See [`demo/README.md`](demo/README.md) |
+| `docs/` | Replay explorer: a static page of the recorded runs, served by GitHub Pages |
 
 ## Setup
 
